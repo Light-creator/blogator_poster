@@ -2,6 +2,8 @@ import { importProvidersFrom, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms'
 
+import { ArticlesComponent } from './component/main/pages/articles/articles.component';
+import { AddArticleModalComponent } from './component/main/pages/articles/add-article-modal/add-article-modal.component';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HttpClient, provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
@@ -39,6 +41,8 @@ export function createTranslateLoader(http: HttpClient) {
 
 @NgModule({
   declarations: [
+    ArticlesComponent,
+    AddArticleModalComponent,
     AppComponent,
     MainComponent,
     DataSourcesComponent,

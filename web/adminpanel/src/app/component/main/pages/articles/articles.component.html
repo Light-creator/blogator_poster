@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Управление статьями</h2>
+  
+  <!-- Фильтры -->
+  <div class="btn-group mb-3">
+    <button class="btn btn-secondary" (click)="setFilter('all')" [class.active]="filter === 'all'">Все</button>
+    <button class="btn btn-secondary" (click)="setFilter('drafts')" [class.active]="filter === 'drafts'">Черновики</button>
+    <button class="btn btn-secondary" (click)="setFilter('published')" [class.active]="filter === 'published'">Опубликованные</button>
+  </div>
+
+  <button class="btn btn-primary mb-3" (click)="openCreateModal()">Создать черновик</button>
+
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Заголовок</th>
+        <th>Статус</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let article of articles">
+        <td>{{ article.id }}</td>
+        <td>{{ article.title }}</td>
+        <td>{{ article.status || 'draft' }}</td>
+        <td>
+          <button *ngIf="article.status !== 'published'" class="btn btn-sm btn-success" (click)="publishExisting(article.id)">Опубликовать</button>
+          <span *ngIf="article.telegraphUrl">
+            <a [href]="article.telegraphUrl" target="_blank">Telegraph</a>
+          </span>
+          <button class="btn btn-sm btn-danger" (click)="deleteArticle(article.id)">Удалить</button>
+          <button class="btn btn-sm btn-info" (click)="openEditModal(article)">Редактировать</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

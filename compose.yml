@@ -6,6 +6,7 @@ services:
       - ./StartupConfig.json:/etc/blogator/StartupConfig.json:ro"
     ports:
       - 8080:8080
+    #network_mode: host
   db:
     image: postgres
     restart: always

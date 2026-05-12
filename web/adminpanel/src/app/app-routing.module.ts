@@ -8,6 +8,7 @@ import { HttpProxiesComponent } from './component/main/pages/http-proxies/http-p
 import { LoginComponent } from './component/login/login.component';
 import { RegisterComponent } from './component/register/register.component';
 import { UsersComponent } from './component/main/pages/users/users.component';
+import { ArticlesComponent } from './component/main/pages/articles/articles.component';
 
 const routes: Routes = [
   {
@@ -38,6 +39,8 @@ const routes: Routes = [
         path: "users",
         component: UsersComponent
       },
+      { path: "articles", 
+        component: ArticlesComponent },
       {
         path: "proxies",
         component: HttpProxiesComponent
